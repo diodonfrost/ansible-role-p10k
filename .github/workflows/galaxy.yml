@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Release to Ansible Galaxy
         uses: robertdebock/galaxy-action@1.2.1
         with:

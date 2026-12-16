@@ -1,5 +1,5 @@
-ansible-compat == 25.*
-ansible-lint == 25.*
-molecule == 25.1.* # https://github.com/ansible-community/molecule-plugins/issues/301
-molecule-plugins[docker,vagrant] == 25.*
+ansible-compat == 26.*
+ansible-lint == 26.*
+molecule == 26.*
+molecule-plugins[docker,vagrant] == 26.*
 pre_commit == 4.*
