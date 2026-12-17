@@ -23,8 +23,21 @@
         - { path: "{{ _p10k_path[zsh_plugin] }}", user: "foo" }
         - { path: "{{ _p10k_path[zsh_plugin] }}", user: "bar" }
 
+    - name: Linux | Get users information
+      ansible.builtin.getent:
+        database: passwd
+
+    - name: Linux | Check zsh binary
+      ansible.builtin.stat:
+        path: /bin/zsh
+      register: p10k_zsh_result
+
     - name: Linux | Verify commands outputs
       ansible.builtin.assert:
         that:
           - p10k_configfile_result.results | map(attribute='stat.exists') | list == [true] * 6
+          - p10k_zsh_result.stat.exists
+          - ansible_facts['getent_passwd']['root'][5] == '/bin/zsh'
+          - ansible_facts['getent_passwd']['foo'][5] == '/bin/zsh'
+          - ansible_facts['getent_passwd']['bar'][5] == '/bin/zsh'
         success_msg: "All tests passed"
