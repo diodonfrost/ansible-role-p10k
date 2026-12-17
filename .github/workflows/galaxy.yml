@@ -4,16 +4,22 @@ on:
   push:
     tags:
       - '*'
-  schedule:
-    - cron: '0 18 * * sun'
 
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - name: checkout
-        uses: actions/checkout@v7
-      - name: Release to Ansible Galaxy
-        uses: robertdebock/galaxy-action@1.2.1
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v7
         with:
-          galaxy_api_key: ${{ secrets.galaxy_api_key }}
+          python-version: '3.14'
+
+      - name: Install ansible-core
+        run: pip install ansible-core
+
+      - name: Release to Ansible Galaxy
+        run: >-
+          ansible-galaxy role import
+          --token "${{ secrets.galaxy_api_key }}"
+          --role-name p10k
+          ${{ github.repository_owner }} ${{ github.event.repository.name }}
