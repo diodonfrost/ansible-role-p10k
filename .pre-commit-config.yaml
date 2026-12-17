@@ -13,8 +13,3 @@ repos:
     hooks:
       - id: ansible-lint
         entry: python3 -m ansiblelint -v --force-color --exclude tests/ --exclude .github/ --exclude verify.yml
-  - repo: https://github.com/adrienverge/yamllint.git
-    rev: v1.38.0
-    hooks:
-      - id: yamllint
-        types: [file, yaml]

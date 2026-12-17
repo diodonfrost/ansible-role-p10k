@@ -20,9 +20,9 @@ _p10k_path:
 
 _p10k_zshrc_config:
   zsh:
-   regexp: '^source '
-   line: 'source ~/powerlevel10k/powerlevel10k.zsh-theme'
-   zsh_file: .zshrc
+    regexp: '^source '
+    line: 'source ~/powerlevel10k/powerlevel10k.zsh-theme'
+    zsh_file: .zshrc
   ohmyzsh:
     regexp: '^ZSH_THEME='
     line: 'ZSH_THEME="powerlevel10k/powerlevel10k"'
@@ -61,7 +61,7 @@ _p10k_zshrc_config:
     zsh_file: .zshrc
 
 _time_config:
-  no:
+  false:
     prompt: '# time'
     format: !unsafe '%D{%H:%M:%S}'
   24-hour:
@@ -127,7 +127,7 @@ _flow_config:
 
 _transient_config:
   'yes': 'always'
-  'no':  'off'
+  'no': 'off'
 
 _prompt_style:
   lean:
