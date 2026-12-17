@@ -15,7 +15,7 @@ p10k_version: 'master'
 # Install p10k for the following linux users
 # Default: the linux user running Ansible
 p10k_users:
-  - "{{ ansible_user_id }}"
+  - "{{ ansible_facts['user_id'] }}"
 
 # Zsh plugin used, zsh, ohmyzsh, prezto, Zim, etc..
 # All plugin names can be found here https://github.com/romkatv/powerlevel10k#installation
