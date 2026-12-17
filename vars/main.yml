@@ -20,7 +20,7 @@ _p10k_path:
 
 _p10k_zshrc_config:
   zsh:
-    regexp: '^source '
+    regexp: '^source .*powerlevel10k\.zsh-theme'
     line: 'source ~/powerlevel10k/powerlevel10k.zsh-theme'
     zsh_file: .zshrc
   ohmyzsh:
