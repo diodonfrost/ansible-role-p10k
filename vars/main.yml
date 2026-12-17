@@ -260,8 +260,12 @@ _style_config:
     nordvpn_foreground: '39'
     # Ranger
     ranger_foreground: '178'
+    # Yazi
+    yazi_foreground: '178'
     # Nnn
     nnn_foreground: '72'
+    # Lf
+    lf_foreground: '72'
     # Xplr
     xplr_foreground: '72'
     # Vim shell
@@ -270,6 +274,8 @@ _style_config:
     midnight_commander_foreground: '178'
     # Nix shell
     nix_shell_foreground: '74'
+    # Chezmoi shell
+    chezmoi_shell_foreground: '33'
     # Disk usage
     disk_usage_normal_foreground: '35'
     disk_usage_warning_foreground: '220'
@@ -293,6 +299,11 @@ _style_config:
     timewarrior_foreground: '110'
     # Taskwarrior
     taskwarrior_foreground: '74'
+    # Per directory history
+    per_directory_history_local_foreground: '135'
+    per_directory_history_global_foreground: '130'
+    # CPU arch
+    cpu_arch_foreground: '172'
     # Context
     context_root_foreground: '178'
     context_remote_foreground: '180'
@@ -339,6 +350,8 @@ _style_config:
     jenv_foreground: '32'
     # Plenv
     plenv_foreground: '67'
+    # Perlbrew
+    perlbrew_foreground: '67'
     # Phpenv
     phpenv_foreground: '99'
     # Scalaenv
@@ -363,6 +376,8 @@ _style_config:
     # Google app cred
     google_app_cred_default_foreground: '32'
     google_app_cred_test_foreground: '28'
+    # Toolbox
+    toolbox_foreground: '178'
     # Public IP
     public_ip_foreground: '94'
     # VPN IP
@@ -470,8 +485,12 @@ _style_config:
     nordvpn_foreground: '6'
     # Ranger
     ranger_foreground: '3'
+    # Yazi
+    yazi_foreground: '3'
     # Nnn
     nnn_foreground: '3'
+    # Lf
+    lf_foreground: '3'
     # Xplr
     xplr_foreground: '3'
     # Vim shell
@@ -480,6 +499,8 @@ _style_config:
     midnight_commander_foreground: '3'
     # Nix shell
     nix_shell_foreground: '4'
+    # Chezmoi shell
+    chezmoi_shell_foreground: '4'
     # Disk usage
     disk_usage_normal_foreground: '2'
     disk_usage_warning_foreground: '3'
@@ -498,6 +519,11 @@ _style_config:
     timewarrior_foreground: '4'
     # Taskwarrior
     taskwarrior_foreground: '6'
+    # Per directory history
+    per_directory_history_local_foreground: '5'
+    per_directory_history_global_foreground: '3'
+    # CPU arch
+    cpu_arch_foreground: '3'
     # Context
     context_root_foreground: '1'
     context_remote_foreground: '7'
@@ -544,6 +570,8 @@ _style_config:
     jenv_foreground: '4'
     # Plenv
     plenv_foreground: '6'
+    # Perlbrew
+    perlbrew_foreground: '67'
     # Phpenv
     phpenv_foreground: '5'
     # Scalaenv
@@ -568,6 +596,8 @@ _style_config:
     # Google app cred
     google_app_cred_default_foreground: '5'
     google_app_cred_test_foreground: '3'
+    # Toolbox
+    toolbox_foreground: '3'
     # Public IP
     public_ip_foreground: '6'
     # VPN IP
@@ -703,9 +733,15 @@ _style_config:
     # Ranger
     ranger_foreground: '3'
     ranger_background: '0'
+    # Yazi
+    yazi_foreground: '3'
+    yazi_background: '0'
     # Nnn
     nnn_foreground: '0'
     nnn_background: '6'
+    # Lf
+    lf_foreground: '0'
+    lf_background: '6'
     # Xplr
     xplr_foreground: '0'
     xplr_background: '6'
@@ -718,6 +754,9 @@ _style_config:
     # Nix shell
     nix_shell_foreground: '0'
     nix_shell_background: '4'
+    # Chezmoi shell
+    chezmoi_shell_foreground: '0'
+    chezmoi_shell_background: '4'
     # Disk usage
     disk_usage_normal_foreground: '3'
     disk_usage_normal_background: '0'
@@ -753,6 +792,14 @@ _style_config:
     # Taskwarrior
     taskwarrior_foreground: '0'
     taskwarrior_background: '6'
+    # Per directory history
+    per_directory_history_local_foreground: '0'
+    per_directory_history_local_background: '5'
+    per_directory_history_global_foreground: '0'
+    per_directory_history_global_background: '3'
+    # CPU arch
+    cpu_arch_foreground: '0'
+    cpu_arch_background: '3'
     # Context
     context_root_foreground: '1'
     context_root_background: '0'
@@ -823,6 +870,8 @@ _style_config:
     # Plenv
     plenv_foreground: '0'
     plenv_background: '4'
+    # Perlbrew
+    perlbrew_foreground: '67'
     # Phpenv
     phpenv_foreground: '0'
     phpenv_background: '5'
@@ -860,6 +909,9 @@ _style_config:
     google_app_cred_default_foreground: '7'
     google_app_cred_default_background: '4'
     google_app_cred_test_foreground: '28'
+    # Toolbox
+    toolbox_foreground: '0'
+    toolbox_background: '3'
     # Public IP
     public_ip_foreground: '7'
     public_ip_background: '0'
