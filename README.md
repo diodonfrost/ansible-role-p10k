@@ -9,7 +9,7 @@ Ansible role that installs [powerlevel10k](https://github.com/romkatv/powerlevel
 Requirements
 ------------
 
-None.
+This role requires ansible-core 2.19 or later.
 
 Role Variables
 --------------
