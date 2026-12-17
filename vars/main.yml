@@ -888,7 +888,6 @@ _style_config:
     terraform_other_background: '0'
     terraform_version_foreground: '4'
     terraform_version_background: '0'
-    terraform_version_show_on_command: 'terraform|tf'
     # Kubecontext
     kubecontext_default_foreground: '7'
     kubecontext_default_background: '5'
