@@ -32,10 +32,24 @@
         path: /bin/zsh
       register: p10k_zsh_result
 
+    - name: Linux | Start zsh with the config of all users
+      ansible.builtin.command:
+        cmd: /bin/zsh -i -c exit
+        chdir: "~"
+      register: p10k_zsh_start_result
+      changed_when: false
+      become: true
+      become_user: "{{ item }}"
+      loop:
+        - root
+        - foo
+        - bar
+
     - name: Linux | Verify commands outputs
       ansible.builtin.assert:
         that:
           - p10k_configfile_result.results | map(attribute='stat.exists') | list == [true] * 6
+          - p10k_zsh_start_result.results | map(attribute='stderr') | list == [''] * 3
           - p10k_zsh_result.stat.exists
           - ansible_facts['getent_passwd']['root'][5] == '/bin/zsh'
           - ansible_facts['getent_passwd']['foo'][5] == '/bin/zsh'

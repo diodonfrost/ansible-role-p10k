@@ -22,8 +22,24 @@
         - { path: "/home/foo/{{ _p10k_path[zsh_plugin] }}", user: "foo" }
         - { path: "/home/bar/{{ _p10k_path[zsh_plugin] }}", user: "bar" }
 
+    - name: OpenBSD | Start zsh with the config of all users
+      ansible.builtin.command:
+        cmd: /usr/local/bin/zsh -i -c exit
+        chdir: "~"
+      register: p10k_zsh_start_result
+      changed_when: false
+      become: true
+      become_user: "{{ item }}"
+      vars:
+        ansible_pipelining: true
+      loop:
+        - root
+        - foo
+        - bar
+
     - name: OpenBSD | Verify commands outputs
       ansible.builtin.assert:
         that:
           - p10k_configfile_result.results | map(attribute='stat.exists') | list == [true] * 6
+          - p10k_zsh_start_result.results | map(attribute='stderr') | list == [''] * 3
         success_msg: "All tests passed"
