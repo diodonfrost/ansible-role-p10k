@@ -7,20 +7,20 @@
       ansible.builtin.set_fact:
         zsh_plugin: "{{ lookup('env', 'zsh_plugin') | default('zsh', True) }}"
         _p10k_path:
-          zsh: '~/powerlevel10k'
-          ohmyzsh: '~/.oh-my-zsh/custom/themes/powerlevel10k'
+          zsh: 'powerlevel10k'
+          ohmyzsh: '.oh-my-zsh/custom/themes/powerlevel10k'
 
     - name: Linux | Check p10k config file and theme file for all users
       ansible.builtin.stat:
         path: "{{ item.path }}"
       register: p10k_configfile_result
       loop:
-        - { path: "~/.p10k.zsh", user: "root" }
-        - { path: "~/.p10k.zsh", user: "foo" }
-        - { path: "~/.p10k.zsh", user: "bar" }
-        - { path: "{{ _p10k_path[zsh_plugin] }}", user: "root" }
-        - { path: "{{ _p10k_path[zsh_plugin] }}", user: "foo" }
-        - { path: "{{ _p10k_path[zsh_plugin] }}", user: "bar" }
+        - { path: "/root/.p10k.zsh", user: "root" }
+        - { path: "/home/foo/.p10k.zsh", user: "foo" }
+        - { path: "/home/bar/.p10k.zsh", user: "bar" }
+        - { path: "/root/{{ _p10k_path[zsh_plugin] }}", user: "root" }
+        - { path: "/home/foo/{{ _p10k_path[zsh_plugin] }}", user: "foo" }
+        - { path: "/home/bar/{{ _p10k_path[zsh_plugin] }}", user: "bar" }
 
     - name: Linux | Verify commands outputs
       ansible.builtin.assert:
