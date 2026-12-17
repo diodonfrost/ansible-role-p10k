@@ -53,7 +53,7 @@ p10k_prompt_time: "24-hour"
 p10k_prompt_separator: "angled"
 
 # Prompt heads
-# Valid values: sharp, blurred, slanted, round
+# Valid values: flat, sharp, blurred, slanted, round
 p10k_prompt_head: "sharp"
 
 # Prompt tails

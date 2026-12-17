@@ -76,6 +76,9 @@ _battery_stages_config:
   nerdfont-v3: '\UF008E\UF007A\UF007B\UF007C\UF007D\UF007E\UF007F\UF0080\UF0081\UF0082\UF0079'
 
 _head_config:
+  flat:
+    last: ''
+    first: ''
   sharp:
     last: '\uE0B0'
     first: '\uE0B2'
