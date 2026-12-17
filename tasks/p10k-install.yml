@@ -53,6 +53,7 @@
     path: "{{ item['home'] }}/{{ _p10k_zshrc_config[zsh_plugin]['zsh_file'] }}"
     owner: "{{ item['name'] }}"
     group: "{{ item['group'] }}"
+    mode: '0644'
     block: |
       if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
         source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
@@ -60,6 +61,7 @@
     insertbefore: BOF
     marker_begin: "BEGIN P10K INSTANT PROMPT"
     marker_end: "END P10K INSTANT PROMPT"
+    create: true
   loop: "{{ p10k_users_information }}"
 
 - name: Enable powerlevel10k config file
@@ -67,9 +69,11 @@
     path: "{{ item['home'] }}/{{ _p10k_zshrc_config[zsh_plugin]['zsh_file'] }}"
     owner: "{{ item['name'] }}"
     group: "{{ item['group'] }}"
+    mode: '0644'
     block: |
       [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
     insertafter: EOF
     marker_begin: "BEGIN P10K CONFIG FILE"
     marker_end: "END P10K CONFIG FILE"
+    create: true
   loop: "{{ p10k_users_information }}"
