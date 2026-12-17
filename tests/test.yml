@@ -1,4 +1,5 @@
 ---
-- hosts: localhost
+- name: Test p10k role
+  hosts: localhost
   roles:
     - diodonfrost.p10k
