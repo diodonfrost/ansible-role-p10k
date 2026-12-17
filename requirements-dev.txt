@@ -1,4 +1,4 @@
-ansible-compat == 26.*
+ansible-core == 2.22.*
 ansible-lint == 26.*
 molecule == 26.*
 molecule-plugins[docker,vagrant] == 26.*
