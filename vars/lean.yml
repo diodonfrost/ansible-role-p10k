@@ -50,7 +50,3 @@ _spacing_config:
 _flow_config:
   concise: '  #'
   fluent: ' '
-
-_transient_config:
-  'yes': 'always'
-  'no': 'off'

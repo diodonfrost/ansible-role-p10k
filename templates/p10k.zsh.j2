@@ -38,9 +38,9 @@
 {% if p10k_prompt_height == "two-lines" %}
     # =========================[ Line #2 ]=========================
     newline                 # \n
-    {% if style.prompt_char_uses_frame %}{{ _frame_config[p10k_prompt_frame]['prompt_char'] }}{% else %}prompt_char{% endif %}           # prompt symbol
+    {% if style.prompt_char_uses_frame %}{{ _frame_config[p10k_prompt_frame | default('no', true)]['prompt_char'] }}{% else %}prompt_char{% endif %}           # prompt symbol
 {% else %}
-    {% if style.prompt_char_uses_frame %}{{ _frame_config[p10k_prompt_frame]['prompt_char'] }}{% else %}prompt_char{% endif %}           # prompt symbol
+    {% if style.prompt_char_uses_frame %}{{ _frame_config[p10k_prompt_frame | default('no', true)]['prompt_char'] }}{% else %}prompt_char{% endif %}           # prompt symbol
 {% endif %}
   )
 
@@ -106,7 +106,7 @@
     todo                    # todo items (https://github.com/todotxt/todo.txt-cli)
     timewarrior             # timewarrior tracking status (https://timewarrior.net/)
     taskwarrior             # taskwarrior task count (https://taskwarrior.org/)
-    {{ _time_config[p10k_prompt_time]["prompt"] }}                    # current time
+    {{ _time_config[p10k_prompt_time | default('no', true)]["prompt"] }}                    # current time
     # =========================[ Line #2 ]=========================
     newline                 # \n
     # ip                    # ip address and bandwidth usage for a specified network interface
@@ -150,19 +150,19 @@
 
   # Connect left prompt lines with these symbols. You'll probably want to use the same color
   # as POWERLEVEL9K_MULTILINE_FIRST_PROMPT_GAP_FOREGROUND below.
-  typeset -g POWERLEVEL9K_MULTILINE_FIRST_PROMPT_PREFIX={{ _frame_config[p10k_prompt_frame]["FIRST_PREFIX"] }}
-  typeset -g POWERLEVEL9K_MULTILINE_NEWLINE_PROMPT_PREFIX={{ _frame_config[p10k_prompt_frame]["NEWLINE_PREFIX"] }}
-  typeset -g POWERLEVEL9K_MULTILINE_LAST_PROMPT_PREFIX={{ _frame_config[p10k_prompt_frame]["LAST_PREFIX"] }}
+  typeset -g POWERLEVEL9K_MULTILINE_FIRST_PROMPT_PREFIX={{ _frame_config[p10k_prompt_frame | default('no', true)]["FIRST_PREFIX"] }}
+  typeset -g POWERLEVEL9K_MULTILINE_NEWLINE_PROMPT_PREFIX={{ _frame_config[p10k_prompt_frame | default('no', true)]["NEWLINE_PREFIX"] }}
+  typeset -g POWERLEVEL9K_MULTILINE_LAST_PROMPT_PREFIX={{ _frame_config[p10k_prompt_frame | default('no', true)]["LAST_PREFIX"] }}
   # Connect right prompt lines with these symbols.
-  typeset -g POWERLEVEL9K_MULTILINE_FIRST_PROMPT_SUFFIX={{ _frame_config[p10k_prompt_frame]["FIRST_SUFFIX"] }}
-  typeset -g POWERLEVEL9K_MULTILINE_NEWLINE_PROMPT_SUFFIX={{ _frame_config[p10k_prompt_frame]["NEWLINE_SUFFIX"] }}
-  typeset -g POWERLEVEL9K_MULTILINE_LAST_PROMPT_SUFFIX={{ _frame_config[p10k_prompt_frame]["LAST_SUFFIX"] }}
+  typeset -g POWERLEVEL9K_MULTILINE_FIRST_PROMPT_SUFFIX={{ _frame_config[p10k_prompt_frame | default('no', true)]["FIRST_SUFFIX"] }}
+  typeset -g POWERLEVEL9K_MULTILINE_NEWLINE_PROMPT_SUFFIX={{ _frame_config[p10k_prompt_frame | default('no', true)]["NEWLINE_SUFFIX"] }}
+  typeset -g POWERLEVEL9K_MULTILINE_LAST_PROMPT_SUFFIX={{ _frame_config[p10k_prompt_frame | default('no', true)]["LAST_SUFFIX"] }}
 
 {% if style.has_ruler %}
   # The left end of left prompt.
-  typeset -g POWERLEVEL9K_LEFT_PROMPT_FIRST_SEGMENT_START_SYMBOL={{ _frame_config[p10k_prompt_frame]['FIRST_START_SYMBOL'] }}
+  typeset -g POWERLEVEL9K_LEFT_PROMPT_FIRST_SEGMENT_START_SYMBOL={{ _frame_config[p10k_prompt_frame | default('no', true)]['FIRST_START_SYMBOL'] }}
   # The right end of right prompt.
-  typeset -g POWERLEVEL9K_RIGHT_PROMPT_LAST_SEGMENT_END_SYMBOL={{ _frame_config[p10k_prompt_frame]['LAST_START_SYMBOL'] }}
+  typeset -g POWERLEVEL9K_RIGHT_PROMPT_LAST_SEGMENT_END_SYMBOL={{ _frame_config[p10k_prompt_frame | default('no', true)]['LAST_START_SYMBOL'] }}
 
   # Ruler, a.k.a. the horizontal line before each prompt. If you set it to true, you'll
   # probably want to set POWERLEVEL9K_PROMPT_ADD_NEWLINE=false above and
@@ -1927,7 +1927,7 @@
   typeset -g POWERLEVEL9K_TIME_BACKGROUND={{ style.time_background }}
 {% endif %}
   # Format for the current time: 09:51:02. See `man 3 strftime`.
-  typeset -g POWERLEVEL9K_TIME_FORMAT='{{ _time_config[p10k_prompt_time]["format"] }}'
+  typeset -g POWERLEVEL9K_TIME_FORMAT='{{ _time_config[p10k_prompt_time | default('no', true)]["format"] }}'
   # If set to true, time will update when you hit enter. This way prompts for the past
   # commands will contain the start times of their commands as opposed to the default
   # behavior where they contain the end times of their preceding commands.
@@ -1984,7 +1984,7 @@
   #   - always:   Trim down prompt when accepting a command line.
   #   - same-dir: Trim down prompt when accepting a command line unless this is the first command
   #               typed after changing current working directory.
-  typeset -g POWERLEVEL9K_TRANSIENT_PROMPT={{ _transient_config[p10k_transient_prompt] }}
+  typeset -g POWERLEVEL9K_TRANSIENT_PROMPT={{ 'always' if p10k_transient_prompt | bool else 'off' }}
 
   # Instant prompt mode.
   #

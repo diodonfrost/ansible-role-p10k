@@ -61,7 +61,7 @@ _p10k_zshrc_config:
     zsh_file: .zshrc
 
 _time_config:
-  false:
+  'no':
     prompt: '# time'
     format: !unsafe '%D{%H:%M:%S}'
   24-hour:
@@ -124,10 +124,6 @@ _spacing_config:
 _flow_config:
   concise: '  #'
   fluent: ' '
-
-_transient_config:
-  'yes': 'always'
-  'no': 'off'
 
 _prompt_style:
   lean:
