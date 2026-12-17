@@ -71,6 +71,10 @@ _time_config:
     prompt: 'time'
     format: !unsafe '%D{%I:%M:%S %p}'
 
+_battery_stages_config:
+  nerdfont-complete: '\uf58d\uf579\uf57a\uf57b\uf57c\uf57d\uf57e\uf57f\uf580\uf581\uf578'
+  nerdfont-v3: '\UF008E\UF007A\UF007B\UF007C\UF007D\UF007E\UF007F\UF0080\UF0081\UF0082\UF0079'
+
 _head_config:
   sharp:
     last: '\uE0B0'
@@ -392,6 +396,7 @@ _style_config:
     battery_low_foreground: '160'
     battery_charging_foreground: '70'
     battery_disconnected_foreground: '178'
+    battery_stages: !unsafe "('%K{232}▁' '%K{232}▂' '%K{232}▃' '%K{232}▄' '%K{232}▅' '%K{232}▆' '%K{232}▇' '%K{232}█')"
     # Wifi
     wifi_foreground: '68'
     wifi_example_fg: '68'
@@ -613,6 +618,7 @@ _style_config:
     battery_low_foreground: '1'
     battery_charging_foreground: '2'
     battery_disconnected_foreground: '3'
+    battery_stages: !unsafe "('%K{0}▁' '%K{0}▂' '%K{0}▃' '%K{0}▄' '%K{0}▅' '%K{0}▆' '%K{0}▇' '%K{0}█')"
     # Wifi
     wifi_foreground: '4'
     wifi_example_fg: '4'
@@ -933,6 +939,7 @@ _style_config:
     battery_charging_foreground: '2'
     battery_disconnected_foreground: '3'
     battery_background: '0'
+    battery_stages: !unsafe "('%K{232}▁' '%K{232}▂' '%K{232}▃' '%K{232}▄' '%K{232}▅' '%K{232}▆' '%K{232}▇' '%K{232}█')"
     # Wifi
     wifi_foreground: '0'
     wifi_background: '4'

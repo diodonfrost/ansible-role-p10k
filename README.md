@@ -91,7 +91,7 @@ p10k_prompt_flow: concise
 p10k_transient_prompt: "no"
 
 # Powerlevel10k icon mode
-# Valid values: nerdfont-complete, nerdfont-v2, awesome-fontconfig,
+# Valid values: nerdfont-complete, nerdfont-v3, awesome-fontconfig,
 #               awesome-mapped-fontconfig, awesome-patched, compatible
 p10k_prompt_mode: nerdfont-complete
 
