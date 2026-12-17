@@ -8,29 +8,33 @@ galaxy_info:
   platforms:
     - name: EL
       versions:
+        - "10"
         - "9"
-        - "8"
-        - "7"
     - name: Fedora
       versions:
         - all
     - name: Debian
       versions:
+        - trixie
         - bookworm
-        - bullseye
-        - buster
     - name: Ubuntu
       versions:
-        - focal
-        - bionic
-        - xenial
+        - resolute
+        - noble
+        - jammy
     - name: Amazon Linux
       versions:
-        - all
+        - "2023"
     - name: opensuse
       versions:
         - all
     - name: ArchLinux
+      versions:
+        - all
+    - name: Alpine
+      versions:
+        - all
+    - name: Gentoo
       versions:
         - all
     - name: MacOSX
