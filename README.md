@@ -28,7 +28,7 @@ p10k_repository_url: 'https://github.com/romkatv/powerlevel10k.git'
 p10k_update: false
 
 # Powerlevel10k version to install (branch, tag or commit hash)
-# Example: 'v1.20.0'
+# Example: 'v1.21.0'
 p10k_version: 'master'
 
 # Install p10k for the following linux users
