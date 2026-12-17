@@ -370,7 +370,8 @@ _style_config:
     # AWS EB
     aws_eb_env_foreground: '70'
     # Azure
-    azure_foreground: '32'
+    azure_other_foreground: '32'
+    azure_test_foreground: '28'
     # Gcloud
     gcloud_foreground: '32'
     # Google app cred
@@ -590,7 +591,8 @@ _style_config:
     # AWS EB
     aws_eb_env_foreground: '2'
     # Azure
-    azure_foreground: '4'
+    azure_other_foreground: '4'
+    azure_test_foreground: '2'
     # Gcloud
     gcloud_foreground: '4'
     # Google app cred
@@ -900,8 +902,10 @@ _style_config:
     aws_eb_env_foreground: '2'
     aws_eb_env_background: '0'
     # Azure
-    azure_foreground: '7'
-    azure_background: '4'
+    azure_other_foreground: '7'
+    azure_other_background: '4'
+    azure_test_foreground: '2'
+    azure_test_background: '0'
     # Gcloud
     gcloud_foreground: '7'
     gcloud_background: '4'
